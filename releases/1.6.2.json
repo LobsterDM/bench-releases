@@ -1,0 +1,13 @@
+{
+    "channel": "stable",
+    "version": "1.6.2",
+    "released": "2026-12-05T20:50:59+00:00",
+    "package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.6.2.zip",
+    "full_package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.6.2-full.zip",
+    "sha256": "6286e82a657f09678abf4c6dfef245910b7b36af08448b7e6ebbaf6fb238c4a4",
+    "size": 1727887,
+    "files": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/files/1.6.2",
+    "file_list_sha256": "22587913daae62004c55a8adc776fa220e7f112e7edf1f8a71136c2c576f1f78",
+    "requires_php": "8.0",
+    "notes": "- **Update checks now work on Windows hosting such as Fasthosts.** PHP there has no list of trusted certificate authorities, so every check failed with *\"unable to get local issuer certificate\"*. Bench now ships Mozilla's list (`core/vendor/cacert/cacert.pem`, from certifi) and retries with it when the server's own list is missing. Certificates are still fully checked: a server whose certificate isn't trusted is still refused.\n- **Sites on 1.6.1 or earlier with this problem can't download this release themselves,** so upload `bench-1.6.2.zip` by FTP once.\n- **Admin → Updates** no longer says \"Bench is up to date\" when the check failed. It says Bench couldn't check, and the pop-up gives the reason."
+}
