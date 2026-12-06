@@ -1,13 +1,13 @@
 {
     "channel": "stable",
-    "version": "1.6.2",
-    "released": "2026-12-05T20:50:59+00:00",
-    "package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.6.2.zip",
-    "full_package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.6.2-full.zip",
-    "sha256": "6286e82a657f09678abf4c6dfef245910b7b36af08448b7e6ebbaf6fb238c4a4",
-    "size": 1727887,
-    "files": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/files/1.6.2",
-    "file_list_sha256": "22587913daae62004c55a8adc776fa220e7f112e7edf1f8a71136c2c576f1f78",
+    "version": "1.6.3",
+    "released": "2026-12-06T11:35:21+00:00",
+    "package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.6.3.zip",
+    "full_package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.6.3-full.zip",
+    "sha256": "1f4a9018bd700df660396c3c527ab317ea39235dc69e71c19fa1ef0b7b7f8523",
+    "size": 1729066,
+    "files": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/files/1.6.3",
+    "file_list_sha256": "0430c48ba49c94d3ba97c4a4c1ccb48541c393dd043b0d1d3f6c0b635cfaf51c",
     "requires_php": "8.0",
-    "notes": "- **Update checks now work on Windows hosting such as Fasthosts.** PHP there has no list of trusted certificate authorities, so every check failed with *\"unable to get local issuer certificate\"*. Bench now ships Mozilla's list (`core/vendor/cacert/cacert.pem`, from certifi) and retries with it when the server's own list is missing. Certificates are still fully checked: a server whose certificate isn't trusted is still refused.\n- **Sites on 1.6.1 or earlier with this problem can't download this release themselves,** so upload `bench-1.6.2.zip` by FTP once.\n- **Admin → Updates** no longer says \"Bench is up to date\" when the check failed. It says Bench couldn't check, and the pop-up gives the reason."
+    "notes": "- **Update checks now work on 32-bit PHP without sodium**, which some Windows hosting still runs (Fasthosts, for one). There, every release was reported as *\"not signed by the Bench release key\"*: Bench's built-in signature check needs 64-bit PHP, and the pure-PHP library's 32-bit version turned out to reject about 1 in 6 genuine signatures, so it can't be used either.\n- **Releases now carry a second signature (ECDSA P-256)** alongside the existing one. Sites on 32-bit PHP without sodium check it with PHP's OpenSSL extension, which does the maths natively. All other sites keep checking the original signature exactly as before.\n- **Sites on 32-bit PHP need `bench-1.6.3.zip` uploaded by FTP once.** After that, updates work from Admin → Updates.\n- CI builds a 32-bit PHP (OpenSSL; no sodium, zip or curl) and runs the whole updater test with the site on it (`tests/build-php32.sh`, `BENCH_SITE_PHP=… tests/updater.sh`)."
 }
