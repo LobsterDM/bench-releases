@@ -1,0 +1,13 @@
+{
+    "channel": "stable",
+    "version": "1.7.1",
+    "released": "2026-12-06T14:46:21+00:00",
+    "package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.7.1.zip",
+    "full_package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.7.1-full.zip",
+    "sha256": "0a4451c77b6297b0de74f6c00590ad33fdeee52b8345c62b1404e972f2959518",
+    "size": 1732118,
+    "files": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/files/1.7.1",
+    "file_list_sha256": "60f19a111782d51e2d04218475252ff9cf2f9011ac198b9e0f81e9893505b200",
+    "requires_php": "8.0",
+    "notes": "- **Admin → Security no longer reports update backups as unexpected PHP files.** Before an update, Bench saves copies of the files it's about to replace in `content/_updates/backups/`. The web-shell check now recognises these copies, but only after checking each one is byte-for-byte the file Bench saved (by its SHA-256, recorded in the backup from this version on, and for older backups taken from the previous release's file list). Anything else in that folder, or a copy that's been changed since, is still reported.\n- **Tests:** the updater test checks that update backups don't trigger the warning, and that a file planted in a backup folder, or an edited copy, still does."
+}
