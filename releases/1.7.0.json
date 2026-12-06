@@ -1,0 +1,13 @@
+{
+    "channel": "stable",
+    "version": "1.7.0",
+    "released": "2026-12-06T13:23:26+00:00",
+    "package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.7.0.zip",
+    "full_package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.7.0-full.zip",
+    "sha256": "0595d6c770b856fd2965da05bc291ff3fd4a0e24aa85e1efddeb0f9a043cc95e",
+    "size": 1731155,
+    "files": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/files/1.7.0",
+    "file_list_sha256": "591d7eefb37f336fb06b044d725f1d6df0753b93056e4090bb4c9e48e919661e",
+    "requires_php": "8.0",
+    "notes": "- **Text follows the visitor's own text size.** All themes and the Car Stock, Van Stock and Blog plugins now size text in `rem` and switch layouts at `em` breakpoints, and pages include `<meta name=\"text-scale\" content=\"scale\">`. Someone who has set larger text in their browser, or on their phone (iOS Dynamic Type, Android font size), now gets larger text; before, only zooming worked. At the normal text size, pages look exactly as before (checked screen by screen in every theme), except:\n  - On 320px-wide phones, car and van cards and Trade's features list no longer run 10–20px into the right-hand margin (auto-fitting grids now use `minmax(min(…rem, 100%), 1fr)`).\n  - Large text layouts: long words in headings, the footer business name, captions, contact details and form hints wrap rather than widen the page; on a phone with large text the header's call and menu buttons can move to a second row, vehicle key facts go to one column, and the View button can sit under the price (`@media (max-width: 18em)`, which never matches at the normal text size). The floating call button on Fresh and Executive wraps instead of running off the screen.\n  - **For theme authors:** size text in `rem` (never `px`), use `em` in media queries, and don't set a font size on `html` or `:root`.\n- **Tests:** the accessibility suite now also runs every public page with the browser's text size at 200%, on desktop and on a 390px phone (`BENCH_A11Y_TEXT_SCALE`). The pixel contrast sampler handles large-text runs, and an unmeasured sample now records why."
+}
