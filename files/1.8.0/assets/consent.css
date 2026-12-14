@@ -1,0 +1,29 @@
+/* Bench CMS — cookie banner and cookie page (inlined by core/consent.php). Uses the theme's colours and .btn.
+   Text in rem, breakpoints in em; nothing fixed or overlaid (WCAG 2.4.11/2.4.12). */
+.bench-cookies{background:var(--alt,#f3f3f3);color:var(--ink,#111);border-bottom:4px solid var(--brand,#111);padding:1.5rem 0;font-size:1rem;line-height:1.5}
+.bench-cookies__title{font-size:1.375rem;line-height:1.25;margin:0 0 .75rem;color:inherit}
+.bench-cookies p{margin:0 0 .75rem;max-width:60ch}
+.bench-cookies__msg:focus{outline:3px solid var(--ink,#111);outline-offset:4px}
+.bench-cookies__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin-top:1rem}
+.bench-cookies a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.bench-cookies__link{display:inline-flex;align-items:center;min-height:2.75rem}
+.bench-cookies [hidden],.bench-consent-form [hidden]{display:none!important}
+.bench-cookie-page h2{margin-top:2.5rem}
+.bench-cookie-page h2:first-child{margin-top:0}
+.bench-cookie-page p{max-width:60ch}
+.bench-consent-form{margin:1.5rem 0 1rem}
+.bench-consent-form__group{border:0;padding:0;margin:0 0 1.75rem}
+.bench-consent-form__group legend{font-weight:700;font-size:1.25rem;padding:0;margin-bottom:.5rem}
+.bench-consent-form__options{display:flex;flex-wrap:wrap;gap:0 2rem}
+.bench-consent-form__options label{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;cursor:pointer}
+.bench-consent-form__options input{width:1.5rem;height:1.5rem;margin:0;accent-color:var(--brand,#111)}
+.bench-consent-form__status{margin-top:1rem;font-weight:700}
+.bench-consent-form__status:empty{margin:0}
+.bench-cookie-list{list-style:none;margin:1rem 0 1.5rem;padding:0;display:grid;gap:1rem}
+.bench-cookie{margin:0;padding:1rem 1.25rem;border:1px solid var(--line,#ccc);border-left:4px solid var(--brand,#111);border-radius:var(--radius,4px);background:var(--bg,#fff);color:var(--ink,#111)}
+.bench-cookie div{display:grid;grid-template-columns:8em 1fr;gap:.25rem 1rem;padding:.25rem 0}
+.bench-cookie dt{font-weight:700}
+.bench-cookie dd{margin:0;max-width:50ch;overflow-wrap:anywhere}
+.bench-cookie code{font-size:.9375rem}
+@media (max-width:30em){.bench-cookie div{grid-template-columns:1fr;gap:0}}
+.bench-privacy-page .prose p,.bench-privacy-page .prose li{max-width:34em}
