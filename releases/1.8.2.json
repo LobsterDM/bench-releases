@@ -1,0 +1,13 @@
+{
+    "channel": "stable",
+    "version": "1.8.2",
+    "released": "2026-12-27T12:38:50+00:00",
+    "package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.8.2.zip",
+    "full_package": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/packages/bench-1.8.2-full.zip",
+    "sha256": "760e123b5d78f00853b9cbd38d5d6b60fb4b34192b8ec1f7f86f8dc0670c90ed",
+    "size": 1783686,
+    "files": "https://raw.githubusercontent.com/LobsterDM/bench-releases/main/files/1.8.2",
+    "file_list_sha256": "57f1922dc8f4a1db053eb70819db354366ef63e3a3377085054122a5c7d89cd2",
+    "requires_php": "8.0",
+    "notes": "- **Fix releases now install by themselves on all servers.** On hosting where PHP can't carry on after sending a page (plain FastCGI or CGI, and PHP as an Apache module), Bench only looked for updates when someone opened the admin, so a quiet site could go weeks without security fixes. Now, when a check is due, a page view makes the site ask itself to do it in a separate request. That request is signed by the site, does nothing unless a check is due, and only goes to the site's own address. If the server can't reach itself, Bench tries less and less often, and still checks during admin visits as before.\n  - **A site that's stuck on an older version needs this update installed by hand once**, from Admin → Updates. It looks after itself from then on.\n- **A brief server or Cloudflare error no longer undoes a good update.** If the site answers with a \"gateway\" error (502–504, or Cloudflare's 520–530) straight after an update, Bench tries again twice. If the error stays, the old version is put back as before, but the update gets one more automatic try a day later instead of being skipped for good. An error in Bench itself still undoes the update straight away.\n- **The admin warns you when a fix release is overdue.** If one hasn't installed within 48 hours of coming out, every admin screen says so, with the reason.\n- **Claude can see whether updates are installing.** The connector's site overview (`get_site`) includes when the site last checked, any error, the last update, and whether a fix release is overdue. It's only shown to a signed-in Claude connection.\n- Tests: `tests/updater.sh` (background updates, their tokens and waits, server errors after an update, overdue warnings), `tests/connector.sh` (`get_site`)."
+}
